@@ -1,0 +1,45 @@
+App Review Justification for Daily Shares LPNO
+
+App name: Daily Shares LPNO
+
+Purpose:
+This application fetches posts from Pages that the user's Page follows, selects relevant posts, enriches them with hashtags and mentions, and posts selected content to the user's professional Facebook Page to maintain consistent engagement.
+
+Permissions requested and justification:
+- pages_manage_posts: Required to publish posts on behalf of the user's Page.
+- pages_read_engagement: Required to read posts and engagement data from Pages the user's Page follows so the app can identify candidate content.
+- pages_read_user_content: (Optional) Used when reading user-generated content on Pages when necessary for selection.
+- pages_show_list: Enables the app to enumerate Pages the admin manages for selecting target Page.
+- pages_manage_metadata: Used for token and metadata management for Page settings related to the app.
+- Page Public Content Access (PAGES_ACCESS): Requested only if the app must read public content from arbitrary Pages beyond developer/tester roles. This requires App Review and Business Verification; if not needed, the app will operate using dev/test tokens for admin/testers.
+
+Data collected:
+- Post text, author Page ID/URL, timestamps, and public post IDs fetched from followed Pages.
+- Tokens (short- and long-lived) are stored locally for the Page owner only and not shared or committed to any remote repo.
+
+Data use and retention:
+- Fetched post data is used solely to determine candidate posts for manual or automatic reposting.
+- Cache/dedupe of processed post IDs is retained for 30 days to avoid reposting duplicates.
+- No personal data beyond public Page information is retained longer than operational need.
+
+Privacy Policy:
+https://fillupsherman.github.io/facebook-crossposter/privacy_policy.html
+
+Data deletion instructions:
+https://fillupsherman.github.io/facebook-crossposter/data_deletion_instructions.html
+
+Contact:
+fillupsherman@gmail.com
+
+Testing instructions for reviewers:
+1) Use a test Page and a test user who is an admin of the app (added under Roles).
+2) Copy `config\config.example.yaml` to `config\config.local.yaml`, then provide a long-lived Page access token and the test Page details in that local file.
+3) Run the dry-run script scripts\test_run.ps1 to fetch followed Pages and display candidate posts.
+4) Demonstrate posting by running the publish step to POST to the test Page; show resulting post on the test Page.
+
+Notes on tokens:
+- Tokens shown in screen recordings or screenshots must be redacted. Provide masked tokens in the submission if necessary.
+
+Additional notes:
+- The app will not attempt to access Pages outside of what the app admin/tester has permitted until Page Public Content Access is approved via App Review.
+- The app is intended for small-scale use by professional Pages managing a small set of followed Pages. Business verification is only required if PAGES_ACCESS is requested.

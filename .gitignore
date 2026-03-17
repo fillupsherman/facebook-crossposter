@@ -1,0 +1,9 @@
+.env
+__pycache__/
+*.pyc
+*.log
+config/*.secrets.yaml
+config/*.local.yaml
+config/config.yaml
+logs/
+state.json

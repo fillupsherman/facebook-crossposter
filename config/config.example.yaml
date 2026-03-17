@@ -1,0 +1,22 @@
+page_id: "YOUR_PAGE_ID"
+app_id: "YOUR_APP_ID"
+app_secret: "YOUR_APP_SECRET"
+page_access_token: "YOUR_LONG_LIVED_PAGE_ACCESS_TOKEN"
+
+followed_pages:
+  - "source-page-slug-or-id"
+  - "another-source-page-slug-or-id"
+
+keywords:
+  - "community"
+  - "organizing"
+
+default_hashtags:
+  - "#YourCampaign"
+  - "#YourCity"
+
+mention_map:
+  Example Organization: "123456789012345"
+
+top_n: 5
+threshold: 0.15

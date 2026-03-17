@@ -1,0 +1,29 @@
+Screencast Script for Daily Shares LPNO App Review
+
+Recording checklist:
+- 1080p resolution, record the browser URL bar, narrate each action, redact tokens in post-processing.
+- Show account and Page names clearly; add timestamps in video.
+
+Script steps:
+1) Show App Dashboard
+   - Open https://developers.facebook.com/apps and navigate to the app (show App ID and that app is in Dev mode).
+2) Show Roles & Test Users
+   - Open Roles -> Test Users/Roles and show that the test account/Page is added as admin/tester.
+3) Show App Settings
+   - Navigate to Settings -> Basic and show fields (App ID, App Secret masked), the Privacy Policy URL, and the Data Deletion Instructions URL.
+   - Show Facebook Login -> Valid OAuth Redirect URIs only if the app uses Facebook Login.
+4) Obtain long-lived Page token (mask tokens on-screen)
+   - Using Graph API Explorer or test harness, show exchange of short-lived user token to long-lived token and then obtaining a Page access token for the test Page.
+   - Highlight the final long-lived Page token but ensure it’s redacted before submission.
+5) Show config and followed pages
+   - Open C:\facebook-crossposter\config\config.local.yaml and show where page_id, page_access_token, followed_pages (list of facebook.com/<slug_or_id>), and mention_map are set.
+6) Run dry-run
+   - From PowerShell, run scripts\test_run.ps1.
+   - Show console output fetching followed Pages, display a few fetched JSON posts, and highlight a selected candidate.
+7) Enrich and publish
+   - Walk through the enrich step (hashtags and mentions) and run the publish step to POST to the test Page.
+   - Switch to the test Page in a browser and show the new post live on the Page.
+8) Show logs & token rotation
+   - Show where logs are stored in the project, mention that local secrets stay in `config.local.yaml`, and demonstrate token refresh or rotation instructions.
+
+End of script.
